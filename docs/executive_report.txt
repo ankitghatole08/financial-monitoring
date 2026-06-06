@@ -1,0 +1,14 @@
+
+AML EXECUTIVE REPORT
+
+Total Customers:
+9999
+
+High Priority Alerts:
+1
+
+Medium Priority Alerts:
+14
+
+Low Priority Alerts:
+9984

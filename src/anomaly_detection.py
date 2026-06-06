@@ -1,18 +1,8 @@
 import pandas as pd
-
+from src.logger import logger
 from sklearn.ensemble import IsolationForest
 
-from sqlalchemy import create_engine
-
-DB_USER = "postgres"
-DB_PASSWORD = "admin"
-DB_HOST = "localhost"
-DB_PORT = "5432"
-DB_NAME = "aml_monitoring"
-
-engine = create_engine(
-    f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-)
+from src.database import engine
 
 
 features = pd.read_csv(
@@ -27,6 +17,10 @@ X = features[
         "max_amount"
     ]
 ]
+
+logger.info(
+    "Starting Isolation Forest training"
+)
 
 model = IsolationForest(
     contamination=0.02,
@@ -73,4 +67,9 @@ print(
     features[
         features["is_anomaly"] == 1
     ].head()
+)
+
+
+logger.info(
+    f"Generated {len(features)} ML alerts"
 )
