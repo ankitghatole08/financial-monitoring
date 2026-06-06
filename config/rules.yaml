@@ -1,0 +1,19 @@
+rules:
+
+  - rule_name: high_value_transaction
+    enabled: true
+    threshold: 10000
+
+  - rule_name: structuring
+    enabled: true
+    min_transactions: 5
+    lower_limit: 9000
+    upper_limit: 9999.99
+
+  - rule_name: high_velocity_transfer
+    enabled: true
+    transfer_count: 50
+
+  - rule_name: very_high_value_transaction
+    enabled: true
+    threshold: 25000

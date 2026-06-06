@@ -37,3 +37,21 @@ Threshold:
 
 Purpose:
 Detect account takeover or money laundering patterns.
+
+# Rule Engine
+
+Rules are stored externally in YAML.
+
+Advantages:
+
+- Easy maintenance
+- Auditable changes
+- No code modification required
+- Supports future rule expansion
+
+Current Rules:
+
+1. High Value Transaction
+2. Structuring
+3. High Velocity Transfer
+4. Very High Value Transaction
