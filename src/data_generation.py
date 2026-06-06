@@ -10,9 +10,14 @@ NUM_TRANSACTIONS = 100000
 
 
 def generate_customers():
+
     customers = []
 
-    for customer_id in range(1, NUM_CUSTOMERS + 1):
+    for customer_id in range(
+        1,
+        NUM_CUSTOMERS + 1
+    ):
+
         customers.append(
             {
                 "customer_id": customer_id,
@@ -20,11 +25,11 @@ def generate_customers():
                 "country": fake.country(),
                 "occupation": fake.job(),
                 "risk_level": random.choice(
-                    ["LOW", "MEDIUM", "HIGH"]
-                ),
-                "account_open_date": fake.date_between(
-                    start_date="-10y",
-                    end_date="today",
+                    [
+                        "LOW",
+                        "MEDIUM",
+                        "HIGH"
+                    ]
                 ),
             }
         )
@@ -33,64 +38,87 @@ def generate_customers():
 
 
 def generate_transactions():
+
     transactions = []
+
+    suspicious_accounts = random.sample(
+        range(1, NUM_CUSTOMERS),
+        100
+    )
 
     for transaction_id in range(
         1,
-        NUM_TRANSACTIONS + 1,
+        NUM_TRANSACTIONS + 1
     ):
+
         sender = random.randint(
             1,
-            NUM_CUSTOMERS,
+            NUM_CUSTOMERS
         )
 
         receiver = random.randint(
             1,
-            NUM_CUSTOMERS,
+            NUM_CUSTOMERS
         )
 
-        transaction_time = (
-            datetime.now()
-            - timedelta(
-                days=random.randint(
-                    0,
-                    365,
-                )
-            )
+        amount = round(
+            random.uniform(
+                10,
+                5000
+            ),
+            2
         )
+
+        if sender in suspicious_accounts:
+
+            amount = round(
+                random.uniform(
+                    20000,
+                    100000
+                ),
+                2
+            )
 
         transactions.append(
             {
                 "transaction_id": transaction_id,
                 "sender_id": sender,
                 "receiver_id": receiver,
-                "amount": round(
-                    random.uniform(
-                        10,
-                        50000,
-                    ),
-                    2,
-                ),
+                "amount": amount,
                 "currency": "EUR",
-                "timestamp": transaction_time,
+                "timestamp":
+                datetime.now()
+                -
+                timedelta(
+                    days=random.randint(
+                        0,
+                        365
+                    )
+                )
             }
         )
 
-    return pd.DataFrame(transactions)
+    return pd.DataFrame(
+        transactions
+    )
 
 
 if __name__ == "__main__":
+
     customers = generate_customers()
+
     transactions = generate_transactions()
 
     customers.to_csv(
         "data/customers.csv",
-        index=False,
+        index=False
     )
 
     transactions.to_csv(
         "data/transactions.csv",
-        index=False,
+        index=False
     )
 
-    print("Data generated successfully.")
+    print(
+        "Data generated."
+    )

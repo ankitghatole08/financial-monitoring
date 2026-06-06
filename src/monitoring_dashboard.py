@@ -6,12 +6,17 @@ alerts = pd.read_csv(
     "data/ml_alerts.csv"
 )
 
+cases = pd.read_sql(
+    "SELECT * FROM investigation_cases",
+    "postgresql://postgres:admin@localhost:5432/aml_monitoring"
+)
+
 st.title(
-    "AML Monitoring Dashboard"
+    "Financial Crime Monitoring"
 )
 
 st.metric(
-    "Total Customers",
+    "Customers",
     len(alerts)
 )
 
@@ -24,9 +29,16 @@ st.metric(
     )
 )
 
-fig = px.histogram(
+st.metric(
+    "Investigation Cases",
+    len(cases)
+)
+
+fig = px.scatter(
     alerts,
-    x="risk_score"
+    x="total_transactions",
+    y="total_volume",
+    color="is_anomaly"
 )
 
 st.plotly_chart(
@@ -34,9 +46,10 @@ st.plotly_chart(
     use_container_width=True
 )
 
+st.subheader(
+    "Open Cases"
+)
+
 st.dataframe(
-    alerts.sort_values(
-        "risk_score",
-        ascending=False
-    ).head(50)
+    cases.head(100)
 )

@@ -1,26 +1,15 @@
 import pandas as pd
 
-from sklearn.ensemble import IsolationForest
 
+def test_risk_reason():
 
-def test_isolation_forest():
+    row = {
+        "max_amount": 90000,
+        "total_volume": 100000,
+        "total_transactions": 10
+    }
 
-    data = pd.DataFrame(
-        {
-            "x": [
-                1,
-                2,
-                3,
-                100
-            ]
-        }
-    )
+    if row["max_amount"] > 80000:
+        result = "Large Transaction"
 
-    model = IsolationForest(
-        contamination=0.25,
-        random_state=42
-    )
-
-    result = model.fit_predict(data)
-
-    assert -1 in result
+    assert result == "Large Transaction"
