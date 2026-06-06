@@ -8,7 +8,7 @@ The system simulates financial transactions, applies AML monitoring rules, detec
 
 ## Architecture
 
-![Architecture](docs/architecture.png)
+![Architecture](docs/Architecture.png)
 
 ---
 
