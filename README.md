@@ -172,8 +172,3 @@ The platform demonstrates:
 * Model monitoring and drift detection
 * Cloud deployment
 
----
-
-## Resume Project Summary
-
-Designed and developed an end-to-end Anti-Money Laundering (AML) monitoring platform using PostgreSQL, SQL, Python, Isolation Forest anomaly detection, graph analytics, risk scoring, alert prioritization, Streamlit dashboards, audit trails, CI/CD pipelines, and Dockerized workflows to identify suspicious activity across large-scale financial transaction datasets.
