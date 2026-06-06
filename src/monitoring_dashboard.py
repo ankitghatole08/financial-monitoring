@@ -3,53 +3,53 @@ import pandas as pd
 import plotly.express as px
 
 alerts = pd.read_csv(
-    "data/ml_alerts.csv"
-)
-
-cases = pd.read_sql(
-    "SELECT * FROM investigation_cases",
-    "postgresql://postgres:admin@localhost:5432/aml_monitoring"
+    "data/prioritized_alerts.csv"
 )
 
 st.title(
-    "Financial Crime Monitoring"
+    "AML Monitoring Platform"
 )
 
 st.metric(
-    "Customers",
+    "Total Customers",
     len(alerts)
 )
 
 st.metric(
-    "Anomalies",
+    "High Priority Alerts",
     len(
         alerts[
-            alerts["is_anomaly"] == 1
+            alerts["priority"]
+            == "HIGH"
         ]
     )
 )
 
-st.metric(
-    "Investigation Cases",
-    len(cases)
-)
-
-fig = px.scatter(
+priority_chart = px.histogram(
     alerts,
-    x="total_transactions",
-    y="total_volume",
-    color="is_anomaly"
+    x="priority"
 )
 
 st.plotly_chart(
-    fig,
+    priority_chart,
     use_container_width=True
 )
 
-st.subheader(
-    "Open Cases"
+scatter = px.scatter(
+    alerts,
+    x="centrality_score",
+    y="network_risk",
+    color="priority"
+)
+
+st.plotly_chart(
+    scatter,
+    use_container_width=True
 )
 
 st.dataframe(
-    cases.head(100)
+    alerts.sort_values(
+        "network_risk",
+        ascending=False
+    ).head(100)
 )
